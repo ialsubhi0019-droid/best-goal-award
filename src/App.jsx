@@ -1400,24 +1400,12 @@ export default function App() {
                 <Lock className="w-10 h-10 text-red-400 mx-auto mb-3" />
                 <h2 className="text-xl font-black text-red-400">عذراً، هذه الصفحة مخصصة للإدارة فقط</h2>
               </div>
-                <p className="text-sm text-zinc-300 leading-relaxed mb-4">
-                  لحماية المسابقة 100%، لا يمكن لأي زائر تعديل الأهداف أو النتائج. لتفعيل حسابك كمدير لمرة واحدة فقط:
-                </p>
-                <div className="bg-zinc-950 border border-zinc-800 rounded-2xl p-4 mb-4">
-                  <div className="text-xs text-zinc-400 mb-1">معرّف حسابك (Google UID):</div>
-                  <div className="flex items-center justify-between gap-2">
-                    <code className="text-xs sm:text-sm text-emerald-400 font-mono break-all">
-                      {user.uid}
-                    </code>
-                    <button
-                      onClick={copyUidToClipboard}
-                      className="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-bold flex items-center gap-1.5 shrink-0"
-                    >
-                      {copiedUid ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-                      <span>{copiedUid ? 'تم النسخ' : 'نسخ'}</span>
-                    </button>
-                  </div>
-                </div>
+) : !isAdmin ? (
+              <div className="bg-[#121215] border border-red-500/40 rounded-3xl p-6 sm:p-8 max-w-xl mx-auto text-center">
+                <Lock className="w-10 h-10 text-red-400 mx-auto mb-3" />
+                <h2 className="text-xl font-black text-red-400">عذراً، هذه الصفحة مخصصة للإدارة فقط</h2>
+              </div>
+ ) : (
                 <ol className="text-xs text-zinc-400 space-y-1.5 list-decimal list-inside">
                   <li>افتح <strong>Firebase Console</strong> ثم اختر <strong>Firestore Database</strong>.</li>
                   <li>أنشئ مجموعة (Collection) باسم <code className="text-white">admins</code>.</li>

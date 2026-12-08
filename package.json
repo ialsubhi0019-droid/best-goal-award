@@ -1,0 +1,25 @@
+{
+  "name": "best-goal-award",
+  "private": true,
+  "version": "3.0.0",
+  "description": "موقع جائزة أفضل هدف - نسخة الإنتاج النهائية مع رفع مقاطع الفيديو مباشرة (مجاني 100% - 0 ريال)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "firebase": "^10.12.2",
+    "lucide-react": "^0.395.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "autoprefixer": "^10.4.19",
+    "postcss": "^8.4.38",
+    "tailwindcss": "^3.4.4",
+    "vite": "^5.3.1"
+  }
+}

@@ -33,7 +33,6 @@ import {
 import {
   onAuthStateChanged,
   signInWithPopup,
-  signInWithPopup,
   getRedirectResult,
   signOut
 } from 'firebase/auth';

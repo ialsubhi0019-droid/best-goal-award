@@ -1839,6 +1839,29 @@ export default function App() {
         )}
       </main>
 
+      {/* قسم رعاة التميز */}
+   <section className="max-w-5xl w-full mx-auto px-4 mt-12">
+     <div className="text-center mb-6">
+       <span className="inline-block text-amber-400 text-xs font-bold bg-amber-500/10 border border-amber-500/30 px-4 py-1.5 rounded-full mb-2">
+         شركاء النجاح
+       </span>
+       <h2 className="text-2xl sm:text-3xl font-black text-white">
+         رعاة التميز
+       </h2>
+     </div>
+
+     <div className="bg-[#121215] border border-amber-500/30 rounded-3xl p-3 sm:p-5 shadow-[0_0_40px_rgba(245,158,11,0.12)]">
+       <div className="overflow-hidden rounded-2xl border border-zinc-800/80">
+         <img
+           src="https://res.cloudinary.com/rskjobor/image/upload/f_auto/q_auto/WhatsApp_Image_2026-12-08_at_8.18.02_PM.jpg"
+           alt="رعاة التميز"
+           className="w-full h-auto object-cover block"
+           loading="lazy"
+         />
+       </div>
+     </div>
+   </section>
+
       {/* الفوتر */}
       <footer className="max-w-5xl w-full mx-auto px-4 mt-12 pt-6 border-t border-zinc-900 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500">
         <div>© {new Date().getFullYear()} {settings.title} — جميع الحقوق محفوظة</div>

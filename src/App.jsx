@@ -1174,13 +1174,15 @@ export default function App() {
                   <p className="text-sm text-zinc-400 mt-1 mb-5">
                     الموقع جاهز ونظيف! يمكنك الآن الدخول إلى لوحة المدير لرفع مقاطع الأهداف المرشحة.
                   </p>
-                  <button
-                    onClick={() => setActiveTab('admin')}
-                    className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition"
-                  >
-                    <UploadCloud className="w-4 h-4" />
-                    <span>الذهاب للوحة المدير لرفع الأهداف</span>
-                  </button>
+                 {isAdmin && (
+                    <button
+                      onClick={() => setActiveTab('admin')}
+                      className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition"
+                    >
+                      <UploadCloud className="w-4 h-4" />
+                      <span>الذهاب للوحة المدير لرفع الأهداف</span>
+                    </button>
+                  )}
                 </div>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

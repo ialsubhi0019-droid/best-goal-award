@@ -1395,12 +1395,11 @@ export default function App() {
               </div>
             ) : adminChecking ? (
               <div className="text-center py-12 text-zinc-400">جاري التحقق من صلاحيات الخادم...</div>
-            ) : !isAdmin ? (
-              <div className="bg-[#121215] border border-red-500/40 rounded-3xl p-6 sm:p-8 max-w-xl mx-auto">
-                <div className="flex items-center gap-3 text-red-400 mb-3">
-                  <Lock className="w-7 h-7 shrink-0" />
-                  <h2 className="text-xl font-black">هذا الحساب غير مصرح له كمدير</h2>
-                </div>
+           ) : !isAdmin ? (
+              <div className="bg-[#121215] border border-red-500/40 rounded-3xl p-6 sm:p-8 max-w-xl mx-auto text-center">
+                <Lock className="w-10 h-10 text-red-400 mx-auto mb-3" />
+                <h2 className="text-xl font-black text-red-400">عذراً، هذه الصفحة مخصصة للإدارة فقط</h2>
+              </div>
                 <p className="text-sm text-zinc-300 leading-relaxed mb-4">
                   لحماية المسابقة 100%، لا يمكن لأي زائر تعديل الأهداف أو النتائج. لتفعيل حسابك كمدير لمرة واحدة فقط:
                 </p>

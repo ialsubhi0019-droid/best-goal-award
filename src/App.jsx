@@ -1395,22 +1395,10 @@ export default function App() {
               </div>
             ) : adminChecking ? (
               <div className="text-center py-12 text-zinc-400">جاري التحقق من صلاحيات الخادم...</div>
-           ) : !isAdmin ? (
+    ) : !isAdmin ? (
               <div className="bg-[#121215] border border-red-500/40 rounded-3xl p-6 sm:p-8 max-w-xl mx-auto text-center">
                 <Lock className="w-10 h-10 text-red-400 mx-auto mb-3" />
                 <h2 className="text-xl font-black text-red-400">عذراً، هذه الصفحة مخصصة للإدارة فقط</h2>
-              </div>
-) : !isAdmin ? (
-              <div className="bg-[#121215] border border-red-500/40 rounded-3xl p-6 sm:p-8 max-w-xl mx-auto text-center">
-                <Lock className="w-10 h-10 text-red-400 mx-auto mb-3" />
-                <h2 className="text-xl font-black text-red-400">عذراً، هذه الصفحة مخصصة للإدارة فقط</h2>
-              </div>
- ) : (
-                <ol className="text-xs text-zinc-400 space-y-1.5 list-decimal list-inside">
-                  <li>افتح <strong>Firebase Console</strong> ثم اختر <strong>Firestore Database</strong>.</li>
-                  <li>أنشئ مجموعة (Collection) باسم <code className="text-white">admins</code>.</li>
-                  <li>أضف وثيقة جديدة واجعل <strong>Document ID</strong> هو المعرّف المنسوخ أعلاه، ثم حدّث هذه الصفحة.</li>
-                </ol>
               </div>
             ) : (
               /* لوحة المدير الكاملة */

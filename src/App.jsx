@@ -934,57 +934,57 @@ export default function App() {
         </div>
       )}
 
-      {/* الهيدر العلوي */}
-      <header className="sticky top-0 z-40 bg-[#09090B]/90 backdrop-blur-xl border-b border-zinc-800/80">
-        <div className="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
-          <button
-            onClick={() => setActiveTab('home')}
-            className="flex items-center gap-3 text-right focus:outline-none"
-          >
-            <ContestLogo customUrl={settings.logoUrl} size="sm" />
-            <div>
-              <h1 className="font-black text-base sm:text-lg tracking-tight text-white leading-none">
-                {settings.title}
-              </h1>
-              <span className="text-[11px] text-red-500 font-bold">{settings.subtitle}</span>
-            </div>
-          </button>
-
-          {/* قائمة سطح المكتب */}
-          <nav className="hidden md:flex items-center gap-1 bg-zinc-900/90 p-1 rounded-xl border border-zinc-800">
-            <button
-              onClick={() => setActiveTab('home')}
-              className={`px-4 py-1.5 rounded-lg text-sm font-bold transition ${
-                activeTab === 'home' ? 'bg-red-600 text-white' : 'text-zinc-400 hover:text-white'
-              }`}
-            >
-              الرئيسية
-            </button>
-            <button
-              onClick={() => setActiveTab('nominees')}
-              className={`px-4 py-1.5 rounded-lg text-sm font-bold transition ${
-                activeTab === 'nominees' ? 'bg-red-600 text-white' : 'text-zinc-400 hover:text-white'
-              }`}
-            >
-              الأهداف المرشحة
-            </button>
-            <button
-              onClick={() => setActiveTab('results')}
-              className={`px-4 py-1.5 rounded-lg text-sm font-bold transition ${
-                activeTab === 'results' ? 'bg-red-600 text-white' : 'text-zinc-400 hover:text-white'
-              }`}
-            >
-              نسب التصويت
-            </button>
-            {isAdmin && (
+          {/* الهيدر العلوي */}
+          <header className="sticky top-0 z-40 bg-[#09090B]/90 backdrop-blur-xl border-b border-zinc-800/80">
+            <div className="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
               <button
-                onClick={() => setActiveTab('admin')}
-                className={`px-4 py-1.5 rounded-lg text-sm font-bold transition ${
-                  activeTab === 'admin' ? 'bg-red-600 text-white' : 'text-amber-400 hover:text-amber-300'
-                }`}
+                onClick={() => setActiveTab('home')}
+                className="flex items-center gap-3 text-right focus:outline-none"
               >
-                لوحة المدير
+                <ContestLogo customUrl={settings.logoUrl} size="sm" />
+                <div>
+                  <h1 className="font-black text-base sm:text-lg tracking-tight text-white leading-none">
+                    {settings.title}
+                  </h1>
+                  <span className="text-[11px] text-red-500 font-bold">{settings.subtitle}</span>
+                </div>
               </button>
+    
+              {/* قائمة سطح المكتب */}
+              <nav className="hidden md:flex items-center gap-1 bg-zinc-900/90 p-1 rounded-xl border border-zinc-800">
+                <button
+                  onClick={() => setActiveTab('home')}
+                  className={`px-4 py-1.5 rounded-lg text-sm font-bold transition ${
+                    activeTab === 'home' ? 'bg-red-600 text-white' : 'text-zinc-400 hover:text-white'
+                  }`}
+                >
+                  الرئيسية
+                </button>
+                <button
+                  onClick={() => setActiveTab('nominees')}
+                  className={`px-4 py-1.5 rounded-lg text-sm font-bold transition ${
+                    activeTab === 'nominees' ? 'bg-red-600 text-white' : 'text-zinc-400 hover:text-white'
+                  }`}
+                >
+                  الأهداف المرشحة
+                </button>
+                <button
+                  onClick={() => setActiveTab('results')}
+                  className={`px-4 py-1.5 rounded-lg text-sm font-bold transition ${
+                    activeTab === 'results' ? 'bg-red-600 text-white' : 'text-zinc-400 hover:text-white'
+                  }`}
+                >
+                  نسب التصويت
+                </button>
+                {isAdmin && (
+                  <button
+                    onClick={() => setActiveTab('admin')}
+                    className={`px-4 py-1.5 rounded-lg text-sm font-bold transition ${
+                      activeTab === 'admin' ? 'bg-red-600 text-white' : 'text-amber-400 hover:text-amber-300'
+                    }`}
+                  >
+                    لوحة المدير
+                  </button>
             )}
           </nav>
 
@@ -1034,6 +1034,11 @@ export default function App() {
                 <span>دخول Google</span>
               </button>
             )}
+            <div className="flex items-center gap-1.5 bg-zinc-900/90 border border-zinc-800 px-2 sm:px-3 py-1.5 rounded-xl text-[10px] sm:text-xs font-bold text-zinc-300 whitespace-nowrap">
+              <Users className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+              <span>عدد الزائرين:</span>
+              <span className="text-white font-black">{visitorsCount.toLocaleString('en-US')}</span>
+            </div>
           </div>
         </div>
       </header>

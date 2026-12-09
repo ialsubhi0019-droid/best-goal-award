@@ -28,7 +28,8 @@ import {
   Settings,
   Percent,
   UploadCloud,
-  Link2
+  Link2,
+  Users
 } from 'lucide-react';
 import {
   onAuthStateChanged,
@@ -43,6 +44,7 @@ import {
   onSnapshot,
   runTransaction,
   serverTimestamp,
+  increment,
   addDoc,
   updateDoc,
   setDoc,
@@ -223,7 +225,7 @@ export default function App() {
 
   // حالة تصويت المستخدم الحالي
   const [userVoteGoalId, setUserVoteGoalId] = useState(null);
-  const [voteChecking, setVoteChecking] = useState(false);
+  const [voteChecking, setVoteChecking] = useState(false); 
 
   // نافذة تأكيد التصويت
   const [confirmGoal, setConfirmGoal] = useState(null);
@@ -234,6 +236,34 @@ export default function App() {
   const [copiedUid, setCopiedUid] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
 
+// عداد الزائرين الصامت (+2 لكل زيارة)
+  const [visitorsCount, setVisitorsCount] = useState(0);
+
+  useEffect(() => {
+    if (!db) return;
+    const visitorRef = doc(db, 'stats', 'visitors');
+
+    const unsubVisitors = onSnapshot(visitorRef, (snap) => {
+      if (snap.exists()) {
+        setVisitorsCount(snap.data().count || 0);
+      }
+    });
+
+    try {
+      const hasCountedSession = sessionStorage.getItem('alq_goal_visited');
+      if (!hasCountedSession) {
+        sessionStorage.setItem('alq_goal_visited', '1');
+        setDoc(visitorRef, { count: increment(2) }, { merge: true }).catch(() => {
+          sessionStorage.removeItem('alq_goal_visited');
+        });
+      }
+    } catch {
+      setDoc(visitorRef, { count: increment(2) }, { merge: true }).catch(() => {});
+    }
+
+    return () => unsubVisitors();
+  }, []);
+  
   // حالات لوحة المدير + رفع الفيديو المباشر من الجهاز
   const [goalForm, setGoalForm] = useState({
     number: '',

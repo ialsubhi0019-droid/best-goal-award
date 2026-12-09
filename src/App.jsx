@@ -397,7 +397,10 @@ export default function App() {
         } catch {
           setAuthError('يرجى فتح الرابط في متصفح Safari أو Chrome لإتمام تسجيل الدخول.');
         }
-      } else if (err?.code !== 'auth/popup-closed-by-user') {
+     } else if (
+        err?.code !== 'auth/popup-closed-by-user' &&
+        err?.code !== 'auth/cancelled-popup-request'
+      ) {
         setAuthError('تعذر تسجيل الدخول بحساب Google. تأكد من إضافة رابط الموقع في Firebase.');
       }
     }

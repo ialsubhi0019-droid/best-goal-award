@@ -34,7 +34,6 @@ import {
 import {
   onAuthStateChanged,
   signInWithPopup,
-  signInWithRedirect,
   getRedirectResult,
   signOut
 } from 'firebase/auth';
@@ -408,7 +407,7 @@ export default function App() {
   // --------------------------------------------------------------------------
   // تسجيل الدخول والخروج عبر Google فقط
   // --------------------------------------------------------------------------
-  const handleGoogleLogin = async () => {
+const handleGoogleLogin = async () => {
     if (!isFirebaseConfigured || !auth || !googleProvider) {
       showToast('يرجى وضع مفاتيح Firebase في ملف src/firebase.js لتفعيل الموقع.', 'error');
       return;
@@ -422,12 +421,10 @@ export default function App() {
         err?.code === 'auth/popup-blocked' ||
         err?.code === 'auth/operation-not-supported-in-this-environment'
       ) {
-        try {
-          await signInWithRedirect(auth, googleProvider);
-        } catch {
-          setAuthError('يرجى فتح الرابط في متصفح Safari أو Chrome لإتمام تسجيل الدخول.');
-        }
-     } else if (
+        setAuthError(
+          'المتصفح الحالي يمنع نافذة تسجيل الدخول. يرجى فتح الرابط في متصفح Safari أو Chrome أو السماح بالنوافذ المنبثقة.'
+        );
+      } else if (
         err?.code !== 'auth/popup-closed-by-user' &&
         err?.code !== 'auth/cancelled-popup-request'
       ) {
@@ -435,7 +432,6 @@ export default function App() {
       }
     }
   };
-
   const handleLogout = async () => {
     if (!auth) return;
     await signOut(auth);
@@ -444,7 +440,6 @@ export default function App() {
     setUserVoteGoalId(null);
     showToast('تم تسجيل الخروج بنجاح', 'success');
   };
-
   // --------------------------------------------------------------------------
   // رفع مقطع فيديو مباشرة من الجوال أو الكمبيوتر (Cloudinary المجاني - 0 ريال)
   // --------------------------------------------------------------------------

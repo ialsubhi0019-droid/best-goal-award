@@ -304,12 +304,6 @@ export default function App() {
       return;
     }
 
-    getRedirectResult(auth).catch((err) => {
-      if (err?.code) {
-        setAuthError('تعذر إكمال تسجيل الدخول عبر Google. افتح الرابط في متصفح Safari أو Chrome.');
-      }
-    });
-
     const unsub = onAuthStateChanged(auth, async (currentUser) => {
       setUser(currentUser);
       setAuthLoading(false);
@@ -417,19 +411,23 @@ const handleGoogleLogin = async () => {
       await signInWithPopup(auth, googleProvider);
       showToast('تم تسجيل الدخول بنجاح!', 'success');
     } catch (err) {
-      if (
-        err?.code === 'auth/popup-blocked' ||
-        err?.code === 'auth/operation-not-supported-in-this-environment'
-      ) {
-        setAuthError(
-          'المتصفح الحالي يمنع نافذة تسجيل الدخول. يرجى فتح الرابط في متصفح Safari أو Chrome أو السماح بالنوافذ المنبثقة.'
-        );
-      } else if (
-        err?.code !== 'auth/popup-closed-by-user' &&
-        err?.code !== 'auth/cancelled-popup-request'
-      ) {
-        setAuthError('تعذر تسجيل الدخول بحساب Google. تأكد من إضافة رابط الموقع في Firebase.');
+      const code = err?.code || '';
+      if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+        return;
       }
+      let msg = `تعذر تسجيل الدخول (${code || 'خطأ غير معروف'}).`;
+      if (code === 'auth/unauthorized-domain') {
+        msg = 'رابط الموقع غير مضاف في Firebase (Authorized domains). أضف رابط Vercel في إعدادات Firebase.';
+      } else if (
+        code === 'auth/popup-blocked' ||
+        code === 'auth/operation-not-supported-in-this-environment'
+      ) {
+        msg = 'المتصفح منع نافذة الدخول. افتح الرابط في متصفح Safari أو Chrome مباشرة (وليس داخل واتساب أو سناب شات).';
+      } else if (code === 'auth/operation-not-allowed') {
+        msg = 'تسجيل الدخول بحساب Google غير مفعّل في لوحة Firebase Authentication.';
+      }
+      setAuthError(msg);
+      showToast(msg, 'error');
     }
   };
   const handleLogout = async () => {

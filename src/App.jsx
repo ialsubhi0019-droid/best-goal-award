@@ -500,7 +500,8 @@ export default function App() {
       showToast('عذراً، التصويت مغلق حالياً من قبل إدارة المسابقة.', 'error');
       return;
     }
-    if (!user) {
+   if (!user) {
+      showToast('يرجى تسجيل الدخول بحساب Google أولاً لتتمكن من التصويت.', 'error');
       handleGoogleLogin();
       return;
     }
@@ -512,7 +513,7 @@ export default function App() {
   };
 
   const confirmAndSubmitVote = async () => {
-    if (!confirmGoal || !user || !db) return;
+    if (!confirmGoal || !user || !db || submittingVote || userVoteGoalId) return;
     setSubmittingVote(true);
 
     try {

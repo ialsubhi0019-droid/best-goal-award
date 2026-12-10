@@ -2,13 +2,15 @@ import { initializeApp, getApps } from 'firebase/app';
 import { getAuth, GoogleAuthProvider } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 
+const cleanEnv = (val, fallback) => (val || fallback || '').trim();
+
 const firebaseConfig = {
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || "AIzaSyCJPae4slei6Dpp955mYiMkH7eLDQBXrLo",
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || "best-goal-award.firebaseapp.com",
-  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || "best-goal-award",
-  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || "best-goal-award.firebasestorage.app",
-  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || "626367146562",
-  appId: import.meta.env.VITE_FIREBASE_APP_ID || "1:626367146562:web:3c6607873a8bac067cdbdb"
+  apiKey: cleanEnv(import.meta.env.VITE_FIREBASE_API_KEY, "AIzaSyCJPae4slei6Dpp955mYiMkH7eLDQBXrLo"),
+  authDomain: cleanEnv(import.meta.env.VITE_FIREBASE_AUTH_DOMAIN, "best-goal-award.firebaseapp.com").replace(/^https?:\/\//, '').replace(/\/+$/, ''),
+  projectId: cleanEnv(import.meta.env.VITE_FIREBASE_PROJECT_ID, "best-goal-award"),
+  storageBucket: cleanEnv(import.meta.env.VITE_FIREBASE_STORAGE_BUCKET, "best-goal-award.firebasestorage.app"),
+  messagingSenderId: cleanEnv(import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID, "626367146562"),
+  appId: cleanEnv(import.meta.env.VITE_FIREBASE_APP_ID, "1:626367146562:web:3c6607873a8bac067cdbdb")
 };
 
 export const cloudinaryConfig = {

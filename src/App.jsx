@@ -234,8 +234,7 @@ export default function App() {
   const [toast, setToast] = useState(null);
   const [copiedUid, setCopiedUid] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
-// كاشف المتصفحات الداخلية (سناب شات، واتساب، إنستغرام، تيك توك)
-  const [inAppBrowserModal, setInAppBrowserModal] = useState(false);
+
  // كاشف المتصفحات الداخلية (سناب شات، واتساب، إنستغرام، تيك توك، ومتصفحات الآيفون والأندرويد المدمجة)
   const [inAppBrowserModal, setInAppBrowserModal] = useState(false);
   const inAppBrowserName = useMemo(() => {

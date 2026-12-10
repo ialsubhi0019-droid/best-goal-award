@@ -234,7 +234,19 @@ export default function App() {
   const [toast, setToast] = useState(null);
   const [copiedUid, setCopiedUid] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
-  
+  // كاشف المتصفحات الداخلية (سناب شات، واتساب، إنستغرام، تيك توك)
+  const [inAppBrowserModal, setInAppBrowserModal] = useState(false);
+  const inAppBrowserName = useMemo(() => {
+    if (typeof navigator === 'undefined') return '';
+    const ua = navigator.userAgent || '';
+    if (/Snapchat/i.test(ua)) return 'Snapchat';
+    if (/WhatsApp/i.test(ua)) return 'WhatsApp';
+    if (/Instagram/i.test(ua)) return 'Instagram';
+    if (/FBAN|FBAV/i.test(ua)) return 'Facebook';
+    if (/Musical_ly|BytedanceWebview|TikTok/i.test(ua)) return 'TikTok';
+    if (/Twitter/i.test(ua)) return 'X (Twitter)';
+    return '';
+  }, []);
   // حالات لوحة المدير + رفع الفيديو المباشر من الجهاز
   const [goalForm, setGoalForm] = useState({
     number: '',
@@ -374,6 +386,10 @@ export default function App() {
   // تسجيل الدخول والخروج عبر Google فقط
   // --------------------------------------------------------------------------
 const handleGoogleLogin = async () => {
+    if (inAppBrowserName) {
+      setInAppBrowserModal(true);
+      return;
+    }
     if (!isFirebaseConfigured || !auth || !googleProvider) {
       showToast('يرجى وضع مفاتيح Firebase في ملف src/firebase.js لتفعيل الموقع.', 'error');
       return;
@@ -854,7 +870,47 @@ const handleGoogleLogin = async () => {
           </div>
         </div>
       )}
-
+{/* نافذة التوجيه الذكية عند الفتح من داخل سناب شات أو واتساب */}
+      {inAppBrowserModal && (
+        <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-[#121215] border border-zinc-800 rounded-3xl max-w-md w-full p-6 shadow-2xl text-center">
+            <div className="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center mx-auto mb-4">
+              <AlertTriangle className="w-8 h-8 text-amber-400" />
+            </div>
+            <h3 className="text-xl font-black text-white mb-2">
+              افتح الرابط في المتصفح للتصويت
+            </h3>
+            <p className="text-zinc-300 text-sm leading-relaxed mb-4">
+              أنت تتصفح الموقع الآن من داخل تطبيق <strong className="text-amber-400">{inAppBrowserName}</strong>، وتطبيقات التواصل تمنع تسجيل الدخول بحساب Google بداخلها.
+            </p>
+            <div className="bg-zinc-950 border border-zinc-800 rounded-2xl p-4 mb-5 text-right text-xs sm:text-sm text-zinc-300 space-y-2">
+              <div className="font-bold text-white">للتصويت خلال 3 ثوانٍ:</div>
+              <div>1. اضغط على النقاط الثلاث <strong className="text-white">(•••)</strong> أو علامة <strong className="text-white">البوصلة</strong> في زاوية الشاشة.</div>
+              <div>2. اختر <strong className="text-emerald-400">«الفتح في Safari»</strong> أو <strong className="text-emerald-400">«الفتح في Chrome»</strong>.</div>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <button
+                type="button"
+                onClick={() => setInAppBrowserModal(false)}
+                className="py-3 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-sm transition"
+              >
+                إغلاق
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  handleCopyLink();
+                  setInAppBrowserModal(false);
+                }}
+                className="py-3 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-black text-sm shadow-lg shadow-red-600/25 transition flex items-center justify-center gap-2"
+              >
+                <Copy className="w-4 h-4" />
+                <span>نسخ الرابط</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
       {/* نافذة تأكيد التصويت */}
       {confirmGoal && (
         <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">

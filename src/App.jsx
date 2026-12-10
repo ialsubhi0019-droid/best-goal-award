@@ -234,7 +234,9 @@ export default function App() {
   const [toast, setToast] = useState(null);
   const [copiedUid, setCopiedUid] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
-  // كاشف المتصفحات الداخلية (سناب شات، واتساب، إنستغرام، تيك توك)
+// كاشف المتصفحات الداخلية (سناب شات، واتساب، إنستغرام، تيك توك)
+  const [inAppBrowserModal, setInAppBrowserModal] = useState(false);
+ // كاشف المتصفحات الداخلية (سناب شات، واتساب، إنستغرام، تيك توك، ومتصفحات الآيفون والأندرويد المدمجة)
   const [inAppBrowserModal, setInAppBrowserModal] = useState(false);
   const inAppBrowserName = useMemo(() => {
     if (typeof navigator === 'undefined') return '';
@@ -245,6 +247,13 @@ export default function App() {
     if (/FBAN|FBAV/i.test(ua)) return 'Facebook';
     if (/Musical_ly|BytedanceWebview|TikTok/i.test(ua)) return 'TikTok';
     if (/Twitter/i.test(ua)) return 'X (Twitter)';
+    if (/Telegram/i.test(ua)) return 'Telegram';
+    // كشف المتصفح الداخلي في الآيفون (واتساب وسناب شات لا يكتبان اسمهما دائماً في الآيفون)
+    const isIOS = /iPhone|iPad|iPod/i.test(ua);
+    const isRealIOSBrowser = /Safari\//i.test(ua) || /CriOS|FxiOS|EdgiOS/i.test(ua);
+    if (isIOS && !isRealIOSBrowser) return 'تطبيق التواصل';
+    // كشف المتصفح الداخلي في الأندرويد (Android WebView)
+    if (/Android/i.test(ua) && /; wv\)/i.test(ua)) return 'تطبيق التواصل';
     return '';
   }, []);
   // حالات لوحة المدير + رفع الفيديو المباشر من الجهاز

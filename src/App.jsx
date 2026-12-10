@@ -234,34 +234,6 @@ export default function App() {
   const [toast, setToast] = useState(null);
   const [copiedUid, setCopiedUid] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
-
-// عداد الزائرين الصامت (+2 لكل زيارة)
-  const [visitorsCount, setVisitorsCount] = useState(0);
-
-  useEffect(() => {
-    if (!db) return;
-    const visitorRef = doc(db, 'stats', 'visitors');
-
-    const unsubVisitors = onSnapshot(visitorRef, (snap) => {
-      if (snap.exists()) {
-        setVisitorsCount(snap.data().count || 0);
-      }
-    });
-
-    try {
-      const hasCountedSession = sessionStorage.getItem('alq_goal_visited');
-      if (!hasCountedSession) {
-        sessionStorage.setItem('alq_goal_visited', '1');
-        setDoc(visitorRef, { count: increment(2) }, { merge: true }).catch(() => {
-          sessionStorage.removeItem('alq_goal_visited');
-        });
-      }
-    } catch {
-      setDoc(visitorRef, { count: increment(2) }, { merge: true }).catch(() => {});
-    }
-
-    return () => unsubVisitors();
-  }, []);
   
   // حالات لوحة المدير + رفع الفيديو المباشر من الجهاز
   const [goalForm, setGoalForm] = useState({
@@ -1027,11 +999,7 @@ const handleGoogleLogin = async () => {
                 <span>دخول Google</span>
               </button>
             )}
-            <div className="flex items-center gap-1.5 bg-zinc-900/90 border border-zinc-800 px-2 sm:px-3 py-1.5 rounded-xl text-[10px] sm:text-xs font-bold text-zinc-300 whitespace-nowrap">
-              <Users className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-              <span>عدد الزائرين:</span>
-              <span className="text-white font-black">{visitorsCount.toLocaleString('en-US')}</span>
-            </div>
+          
           </div>
         </div>
       </header>

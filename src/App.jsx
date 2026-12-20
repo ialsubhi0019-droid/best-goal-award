@@ -595,7 +595,7 @@ const handleGoogleLogin = async () => {
         showToast('تم إغلاق باب التصويت في المسابقة.', 'error');
       } else {
         console.error('Vote transaction error:', err);
-        showToast('تعذر تسجيل الصوت. تأكد من تفعيل قواعد Firestore Rules.', 'error');
+        showToast(`تعذر تسجيل الصوت (${err?.code || err?.message || 'unknown'})`, 'error');
       }
     } finally {
       setSubmittingVote(false);

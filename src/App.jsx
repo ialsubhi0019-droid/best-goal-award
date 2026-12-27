@@ -150,14 +150,15 @@ function GoalVideoPlayer({ videoUrl, title }) {
     );
   }
 
-  if (parsed.type === 'iframe') {
+ if (parsed.type === 'iframe') {
     return (
       <div className="relative aspect-video w-full bg-black overflow-hidden border-b border-zinc-800/80">
         <iframe
           src={parsed.src}
           title={title}
           className="w-full h-full border-0"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerPolicy="strict-origin-when-cross-origin"
           allowFullScreen
           loading="lazy"
         />
